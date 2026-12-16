@@ -9,7 +9,7 @@ Every terminal needs (SETUP.md puts this in `~/.bashrc`):
 
 ```bash
 source /opt/ros/jazzy/setup.bash
-source ~/leosim_ws/install/setup.bash     # on the NUC: ~/ros2_ws/install/setup.bash
+source ~/NUC/ros2_ws/install/setup.bash   # for simulation (part A): ~/leosim_ws/install/setup.bash
 export ROS_DOMAIN_ID=11                   # same on rover, NUC/Jetson and laptop
 ```
 
@@ -181,7 +181,7 @@ or your foot 30 cm in front: the wheels must stop.
 **First time only: check the E-Stop.** Send a goal 1 m ahead, press **STOP** in
 RViz's E-Stop panel: the wheels must stop at once and the status must read
 *STOPPED (confirmed)*. Press **Resume**, then send a new goal. The laptop needs the
-panel package built once: `cd ~/leosim_ws && colcon build --symlink-install --packages-select leo_nav_test_rviz`.
+panel package built once ([SETUP.md](SETUP.md) part 7).
 
 ### C3. Run a test (NUC, terminal 2) + RViz (laptop)
 

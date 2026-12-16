@@ -30,7 +30,7 @@ if [ ${#MISSING[@]} -gt 0 ]; then
   APT=()
   for p in "${MISSING[@]}"; do
     case "$p" in
-      leo_nav_test) echo "         -> build it: cd ~/ros2_ws && colcon build --symlink-install --packages-select leo_nav_test" ;;
+      leo_nav_test) echo "         -> build it: cd ~/NUC/ros2_ws && colcon build --symlink-install --packages-select leo_nav_test" ;;
       python3-*)    APT+=("$p") ;;
       *)            APT+=("ros-jazzy-${p//_/-}") ;;
     esac

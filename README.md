@@ -26,7 +26,7 @@ Stop any running test first.
 
 ```bash
 cd ~/NUC && git pull
-cd ~/ros2_ws && colcon build --symlink-install --packages-skip leo_nav_test_rviz
+cd ~/NUC/ros2_ws && colcon build --symlink-install --packages-skip leo_nav_test_rviz
 source install/setup.bash
 ```
 

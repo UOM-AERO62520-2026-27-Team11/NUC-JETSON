@@ -44,15 +44,12 @@ read-only deploy key).
 git clone https://github.com/UOM-AERO62520-2026-27-Team11/NUC.git ~/NUC
 ```
 
-The documents use the path `~/ros2_ws`, so link it to the repo:
+The workspace is `~/NUC/ros2_ws`.
 
-```bash
-[ -e ~/ros2_ws ] && mv ~/ros2_ws ~/ros2_ws_old    # keeps an existing workspace as a backup
-ln -s ~/NUC/ros2_ws ~/ros2_ws
-```
-
-On the NUC, the old workspace also holds packages that are not in this repo.
-Copy any you still need from `~/ros2_ws_old/src` (source only, then rebuild).
+**If the machine already has an older workspace** (such as `~/ros2_ws` on our NUC),
+leave it where it is but stop sourcing it: remove its line from `~/.bashrc`. If both
+are sourced, you can run old code without noticing. Copy any package you still need
+from its `src/` into `~/NUC/ros2_ws/src/` (source only, then rebuild).
 
 ## 4. ROS environment
 
@@ -61,7 +58,7 @@ The rover, the NUC/Jetson and the laptop must all use the **same** values. Check
 
 ```bash
 source /opt/ros/jazzy/setup.bash
-[ -f ~/ros2_ws/install/setup.bash ] && source ~/ros2_ws/install/setup.bash
+[ -f ~/NUC/ros2_ws/install/setup.bash ] && source ~/NUC/ros2_ws/install/setup.bash
 export ROS_DOMAIN_ID=11
 export ROS_AUTOMATIC_DISCOVERY_RANGE=SUBNET
 export RMW_IMPLEMENTATION=rmw_fastrtps_cpp
@@ -79,7 +76,7 @@ Build the driver from source: the apt version (2.1.0) has no launch file for the
 **Step 1: Clone and build the lidar package**
 
 ```bash
-cd ~/ros2_ws/src
+cd ~/NUC/ros2_ws/src
 git clone -b ros2 https://github.com/Slamtec/rplidar_ros.git
 git -C rplidar_ros checkout 24cc9b6dea97e045bda1408eaa867ce730fd3fc3   # fixed version, same on every machine
 cd ..
@@ -128,9 +125,10 @@ The rover and this computer stamp their data separately, so both clocks must be
 synchronised: `timedatectl | grep synchronized` must say `yes`.
 
 ```bash
-cd ~/ros2_ws
+cd ~/NUC/ros2_ws
 colcon build --symlink-install --packages-skip leo_nav_test_rviz
 source install/setup.bash
+ros2 pkg prefix leo_nav_test            # must be inside ~/NUC/ros2_ws/install
 ros2 run leo_nav_test check_nuc.sh      # rover on, lidar plugged in
 ```
 
@@ -151,7 +149,7 @@ Then do the "first time only" checks in [RUNNING.md](RUNNING.md) part C2.
 Do parts 1 to 4 (the lidar driver is not needed), then build **both** packages:
 
 ```bash
-cd ~/ros2_ws && colcon build --symlink-install && source install/setup.bash
+cd ~/NUC/ros2_ws && colcon build --symlink-install && source install/setup.bash
 ros2 launch leo_nav_test rviz.launch.py frame:=odom     # frame:=map for test 3
 ```
 
