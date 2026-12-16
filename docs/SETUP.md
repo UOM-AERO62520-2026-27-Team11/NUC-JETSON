@@ -15,25 +15,25 @@ Skip this if `/opt/ros/jazzy` exists. Otherwise follow the official guide:
 sudo apt install -y ros-dev-tools     # colcon and build tools
 ```
 
-## 2. Required packages (Nav2, SLAM, lidar)
+## 2. Install Nav2 and slam_toolbox
 
 ```bash
-sudo apt update && sudo apt install -y \
-  ros-jazzy-nav2-controller ros-jazzy-nav2-planner ros-jazzy-nav2-bt-navigator \
-  ros-jazzy-nav2-behaviors ros-jazzy-nav2-velocity-smoother ros-jazzy-nav2-collision-monitor \
-  ros-jazzy-nav2-lifecycle-manager ros-jazzy-nav2-regulated-pure-pursuit-controller \
-  ros-jazzy-nav2-navfn-planner ros-jazzy-nav2-map-server \
-  ros-jazzy-slam-toolbox ros-jazzy-teleop-twist-keyboard \
-  ros-jazzy-rmw-fastrtps-cpp python3-numpy python3-matplotlib
+sudo apt-get update
+sudo apt-get upgrade -y
+
+# Install nav2 (https://docs.nav2.org/getting_started/index.html)
+sudo apt-get install -y ros-jazzy-navigation2
+sudo apt-get install -y ros-jazzy-nav2-bringup
+sudo apt-get install -y ros-jazzy-nav2-minimal-tb*
+
+# Install slam_toolbox (https://docs.nav2.org/setup_guides/sensors/mapping_localization.html)
+sudo apt-get install -y ros-jazzy-slam-toolbox
+
+# Extras for this repo: keyboard driving and result plots
+sudo apt-get install -y ros-jazzy-teleop-twist-keyboard python3-matplotlib
 ```
 
-| Package | Used for |
-|---|---|
-| `nav2_*` | path planning, driving to a goal, speed limit, lidar safety stop |
-| `slam_toolbox` | building the map (tests 2 and 3) |
-
-The lidar driver is **not** in this list: the apt version (2.1.0) has no launch
-file for our A2M12. Part 3 gets the manufacturer's source instead.
+`nav2-minimal-tb*` is only for the Nav2 TurtleBot demo; our tests don't use it.
 
 ## 3. Get the code
 
@@ -50,16 +50,6 @@ The documents use the path `~/ros2_ws`, so link it to the repo:
 [ -e ~/ros2_ws ] && mv ~/ros2_ws ~/ros2_ws_old    # keeps an existing workspace as a backup
 ln -s ~/NUC/ros2_ws ~/ros2_ws
 ```
-
-Then download the lidar driver, at a fixed version, into the workspace:
-
-```bash
-cd ~/ros2_ws/src
-git clone -b ros2 https://github.com/Slamtec/rplidar_ros.git
-git -C rplidar_ros checkout 24cc9b6dea97e045bda1408eaa867ce730fd3fc3
-```
-
-`.gitignore` keeps it out of our repo. The laptop doesn't need it.
 
 On the NUC, the old workspace also holds packages that are not in this repo.
 Copy any you still need from `~/ros2_ws_old/src` (source only, then rebuild).
@@ -80,24 +70,62 @@ export RMW_IMPLEMENTATION=rmw_fastrtps_cpp
 `~/.bashrc` only applies to interactive terminals. Set these by hand in scripts
 and in one-line `ssh` commands, or they won't see the rover.
 
-## 5. Lidar and clock
+## 5. Lidar (RPLidar A2M12)
 
-Give the lidar the fixed name `/dev/rplidar`:
+Based on the course guide
+[Using RPLidar with ROS2](https://github.com/UoMMScRobotics/UOMDocumentationForLeoRover/blob/main/Task06_Using_Sensors/RPLidar.md).
+Build the driver from source: the apt version (2.1.0) has no launch file for the A2M12.
+
+**Step 1: Clone and build the lidar package**
 
 ```bash
-echo 'KERNEL=="ttyUSB*", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", MODE:="0777", SYMLINK+="rplidar"' \
-  | sudo tee /etc/udev/rules.d/rplidar.rules
-sudo udevadm control --reload-rules && sudo udevadm trigger
-ls -l /dev/rplidar      # lidar plugged in
+cd ~/ros2_ws/src
+git clone -b ros2 https://github.com/Slamtec/rplidar_ros.git
+git -C rplidar_ros checkout 24cc9b6dea97e045bda1408eaa867ce730fd3fc3   # fixed version, same on every machine
+cd ..
+colcon build --symlink-install --packages-select rplidar_ros
+```
+
+`.gitignore` keeps `rplidar_ros` out of our repo.
+
+**Step 2: Source the workspace**
+
+```bash
+source ./install/setup.bash
+```
+
+**Step 3: Add the udev rule**
+
+This gives the lidar the fixed name `/dev/rplidar`, which our launch file uses,
+and the right permissions (so the guide's `chmod 777 /dev/ttyUSB0` is not needed).
+
+```bash
+cd src/rplidar_ros/
+source scripts/create_udev_rules.sh
+```
+
+Plug the lidar in (replug it if it was already connected) and check:
+
+```bash
+ls -l /dev/rplidar
 ```
 
 If it is missing, try `sudo modprobe cp210x`. "Module not found" means the
 kernel has no driver for the lidar's USB adapter (possible on the Jetson).
 
-The rover and this computer stamp their data separately, so both clocks must be
-synchronised: `timedatectl | grep synchronized` must say `yes`.
+**Step 4: Test the lidar** (needs a screen and RViz on this machine)
+
+```bash
+ros2 launch rplidar_ros view_rplidar_a2m12_launch.py serial_port:=/dev/rplidar
+```
+
+You should see the scan in RViz. Press Ctrl-C before running our launch files:
+only one program can use the lidar at a time.
 
 ## 6. Build and check
+
+The rover and this computer stamp their data separately, so both clocks must be
+synchronised: `timedatectl | grep synchronized` must say `yes`.
 
 ```bash
 cd ~/ros2_ws
@@ -120,10 +148,9 @@ Then do the "first time only" checks in [RUNNING.md](RUNNING.md) part C2.
 
 ## 7. Laptop (RViz and E-Stop panel)
 
-Do parts 1, 3 and 4, then install RViz's extras and build **both** packages:
+Do parts 1 to 4 (the lidar driver is not needed), then build **both** packages:
 
 ```bash
-sudo apt install -y ros-jazzy-nav2-rviz-plugins ros-jazzy-slam-toolbox qtbase5-dev
 cd ~/ros2_ws && colcon build --symlink-install && source install/setup.bash
 ros2 launch leo_nav_test rviz.launch.py frame:=odom     # frame:=map for test 3
 ```

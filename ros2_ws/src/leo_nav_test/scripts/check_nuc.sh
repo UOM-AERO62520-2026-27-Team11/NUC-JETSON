@@ -47,7 +47,7 @@ RPL=$(ros2 pkg prefix rplidar_ros 2>/dev/null || true)
 if [ -n "$RPL" ] && [ -f "$RPL/share/rplidar_ros/launch/rplidar_a2m12_launch.py" ]; then
   ok "rplidar_ros with A2M12 launch file"
 else
-  bad "rplidar_ros with rplidar_a2m12_launch.py missing (build it from source: docs/SETUP.md part 3)"
+  bad "rplidar_ros with rplidar_a2m12_launch.py missing (build it from source: docs/SETUP.md part 5)"
 fi
 if [ -e /dev/rplidar ]; then ok "/dev/rplidar exists"; else bad "/dev/rplidar not found (USB plugged in? udev rule?)"; fi
 
