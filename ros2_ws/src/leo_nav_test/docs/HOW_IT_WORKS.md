@@ -130,7 +130,7 @@ sequenceDiagram
 
 - Costmaps contain **no obstacle layer**, so the planned path is always the direct
   line. The robot has no idea obstacles exist, which is the point of this test.
-- Behaviour tree [`test1_goto.xml`](../ros2_ws/src/leo_nav_test/behavior_trees/test1_goto.xml): replan at 1 Hz + follow, nothing else.
+- Behaviour tree [`test1_goto.xml`](../behavior_trees/test1_goto.xml): replan at 1 Hz + follow, nothing else.
 - What it proves: the base, controller and wheel odometry can bring the robot to
   a commanded pose. Accuracy = how well the wheels track the real motion.
 
@@ -174,7 +174,7 @@ flowchart LR
   CT --> SAFE["smoother + safety stop"] --> M["motors"]
 ```
 
-- Behaviour tree [`test3_slam_nav.xml`](../ros2_ws/src/leo_nav_test/behavior_trees/test3_slam_nav.xml):
+- Behaviour tree [`test3_slam_nav.xml`](../behavior_trees/test3_slam_nav.xml):
   replan every second (new walls seen by the lidar change the path). If planning or
   following fails: clear costmaps, wait 3 s, and retry (up to 3 times), then ABORTED.
   Spin and BackUp recoveries are deliberately **not** used.

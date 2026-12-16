@@ -17,10 +17,11 @@ same files. Only the `sim:=true|false` argument changes. A lidar
 
 | Read this | For |
 |---|---|
-| [HOW_IT_WORKS.md](../../../docs/HOW_IT_WORKS.md) | High-level logic, diagrams, what each node does |
-| [RUNNING.md](../../../docs/RUNNING.md) | Step-by-step commands: simulation, then the real rover |
-| [TEST_PROCEDURE.md](../../../docs/TEST_PROCEDURE.md) | Pass criteria, test protocol, results sheet, simulation results |
-| [CONCERNS.md](../../../docs/CONCERNS.md) | Risks, limits and things to check before trusting a result |
+| [HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md) | High-level logic, diagrams, what each node does |
+| [RUNNING.md](docs/RUNNING.md) | Step-by-step commands: simulation, then the real rover |
+| [TEST_PROCEDURE.md](docs/TEST_PROCEDURE.md) | Pass criteria, test protocol, results sheet, simulation results |
+| [CONCERNS.md](docs/CONCERNS.md) | Risks, limits and things to check before trusting a result |
+| [SETUP.md](../../../docs/SETUP.md) (repo root) | Installing and configuring a machine |
 
 ## Quick start (simulation, laptop)
 
@@ -33,7 +34,7 @@ ros2 launch leo_nav_test sim.launch.py
 # terminal 2: pick ONE test
 ros2 launch leo_nav_test test1_goto.launch.py        # test 1: click "2D Goal Pose" in RViz
 ros2 launch leo_nav_test test3_slam_nav.launch.py    # test 3: click "2D Goal Pose" in RViz
-# test 2 = test 1 in terminal 2 + SLAM in terminal 3, see RUNNING.md part A3
+# test 2 = test 1 in terminal 2 + SLAM in terminal 3, see docs/RUNNING.md part A3
 ```
 
 ## Quick start (real rover)
@@ -61,6 +62,7 @@ leo_nav_test/  scan_footprint_filter, wheel_odom_tf, estop_gate, nav_test_logger
 scripts/       rover_odom_tf.sh (switch + undo), save_map.sh, check_nuc.sh
 urdf/          leo_nav_sim.urdf.xacro (stock sim robot + ground-truth plugin)
 rviz/          nav_test.rviz
+docs/          the documents above, img/, sim_results/
 ```
 
 The RViz **E-Stop** panel is a separate package, `../leo_nav_test_rviz` (C++). It is

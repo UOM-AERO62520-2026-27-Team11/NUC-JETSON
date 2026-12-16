@@ -17,6 +17,7 @@ setup(
         ('share/' + package_name + '/rviz', glob('rviz/*.rviz')),
         ('share/' + package_name + '/urdf', glob('urdf/*.xacro')),
         ('lib/' + package_name, glob('scripts/*')),   # so `ros2 run leo_nav_test <script>` works
+        ('share/' + package_name + '/docs', glob('docs/*.md')),
     ],
     install_requires=['setuptools'],
     zip_safe=True,

@@ -9,7 +9,7 @@ Every terminal needs (SETUP.md puts this in `~/.bashrc`):
 
 ```bash
 source /opt/ros/jazzy/setup.bash
-source ~/NUC/ros2_ws/install/setup.bash   # for simulation (part A): ~/leosim_ws/install/setup.bash
+source ~/NUC-JETSON/ros2_ws/install/setup.bash   # for simulation (part A): ~/leosim_ws/install/setup.bash
 export ROS_DOMAIN_ID=11                   # same on rover, NUC/Jetson and laptop
 ```
 
@@ -134,7 +134,7 @@ clean start (robot back at the origin, odometry reset), restart `sim.launch.py` 
 
 ### B1. Install and build
 
-Follow [SETUP.md](SETUP.md) once on the NUC or Jetson, and once on the laptop.
+Follow [SETUP.md](../../../../docs/SETUP.md) once on the NUC or Jetson, and once on the laptop.
 
 ### B2. Re-measure the robot (5 minutes, worth it)
 
@@ -181,7 +181,7 @@ or your foot 30 cm in front: the wheels must stop.
 **First time only: check the E-Stop.** Send a goal 1 m ahead, press **STOP** in
 RViz's E-Stop panel: the wheels must stop at once and the status must read
 *STOPPED (confirmed)*. Press **Resume**, then send a new goal. The laptop needs the
-panel package built once ([SETUP.md](SETUP.md) part 7).
+panel package built once ([SETUP.md](../../../../docs/SETUP.md) part 7).
 
 ### C3. Run a test (NUC, terminal 2) + RViz (laptop)
 
