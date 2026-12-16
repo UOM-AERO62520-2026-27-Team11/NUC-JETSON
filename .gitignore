@@ -1,0 +1,11 @@
+# colcon output: built on each machine, never shared (NUC = x86, Jetson = ARM)
+build/
+install/
+log/
+
+# third-party source, downloaded as described in docs/SETUP.md
+ros2_ws/src/rplidar_ros/
+
+__pycache__/
+*.pyc
+.vscode/

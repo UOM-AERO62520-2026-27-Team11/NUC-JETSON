@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!--
+  Leo Rover for the nav tests in Gazebo = the stock leo_sim.urdf.xacro
+  (robot + simulated RPLidar from leo_lidar_sim.xacro), plus one extra
+  Gazebo plugin that publishes the robot's TRUE pose (ground truth).
+  The ground truth is only used by nav_test_logger to score the tests; nothing
+  in the navigation stack can see it.
+-->
+<robot xmlns:xacro="http://ros.org/wiki/xacro" name="leo_sim">
+  <xacro:include filename="$(find leo_description)/urdf/leo_sim.urdf.xacro"/>
+
+  <gazebo>
+    <plugin filename="gz-sim-odometry-publisher-system"
+            name="gz::sim::systems::OdometryPublisher">
+      <odom_frame>world</odom_frame>
+      <robot_base_frame>leo_rover</robot_base_frame>
+      <odom_topic>/sim/ground_truth</odom_topic>
+      <tf_topic>/sim/ground_truth_tf</tf_topic>
+      <odom_publish_frequency>20</odom_publish_frequency>
+      <dimensions>2</dimensions>
+    </plugin>
+  </gazebo>
+</robot>

@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>leo_nav_test</name>
+  <version>0.1.0</version>
+  <description>
+    Preliminary navigation tests for the Leo Rover (sim + real):
+    test 1 go-to-pose on wheel odometry, test 2 live SLAM mapping,
+    test 3 SLAM + Nav2 path planning. All with a lidar safety stop.
+  </description>
+  <maintainer email="student@example.com">student</maintainer>
+  <license>Apache-2.0</license>
+
+  <depend>rclpy</depend>
+  <depend>sensor_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>tf2_ros</depend>
+  <depend>tf2_msgs</depend>
+  <depend>action_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>nav2_msgs</depend>
+  <depend>rcl_interfaces</depend>
+  <depend>python3-numpy</depend>
+  <exec_depend>python3-matplotlib</exec_depend>
+
+  <exec_depend>nav2_controller</exec_depend>
+  <exec_depend>nav2_planner</exec_depend>
+  <exec_depend>nav2_bt_navigator</exec_depend>
+  <exec_depend>nav2_behaviors</exec_depend>
+  <exec_depend>nav2_velocity_smoother</exec_depend>
+  <exec_depend>nav2_collision_monitor</exec_depend>
+  <exec_depend>nav2_lifecycle_manager</exec_depend>
+  <exec_depend>nav2_regulated_pure_pursuit_controller</exec_depend>
+  <exec_depend>nav2_navfn_planner</exec_depend>
+  <exec_depend>nav2_map_server</exec_depend>
+  <exec_depend>nav2_rviz_plugins</exec_depend>
+  <exec_depend>slam_toolbox</exec_depend>
+  <exec_depend>teleop_twist_keyboard</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <!-- Simulation only (sim.launch.py): ros_gz_sim, ros_gz_bridge, leo_description,
+       leo_gz_worlds. Real rover only (real_base.launch.py): rplidar_ros.
+       Not listed, so the package installs on either machine without the other's packages. -->
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

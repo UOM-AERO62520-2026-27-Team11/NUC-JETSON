@@ -1,0 +1,7 @@
+<library path="leo_nav_test_rviz">
+  <class name="leo_nav_test_rviz/EStop"
+         type="leo_nav_test_rviz::EStopPanel"
+         base_class_type="rviz_common::Panel">
+    <description>Emergency stop for leo_nav_test: STOP / RESUME, shows the robot's estop_gate state.</description>
+  </class>
+</library>

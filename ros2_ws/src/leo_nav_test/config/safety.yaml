@@ -1,0 +1,82 @@
+# Safety layer shared by all three tests.
+#
+#   velocity_smoother : hard speed + acceleration limits (slow and gentle)
+#   collision_monitor : last gate before the motors. STOPS (does not steer around)
+#                       when lidar points enter the zone for the current motion.
+#
+# Command chain (all tests; test 2 = test 1 + slam_toolbox):
+#   controller -> cmd_vel_nav -> velocity_smoother -> cmd_vel_smoothed -> collision_monitor
+#     -> cmd_vel_safe -> estop_gate (RViz E-Stop panel / /estop topic) -> cmd_vel
+#
+# Frames: base_footprint (x forward, y left). Leo Rover body is about 0.45 x 0.43 m,
+# i.e. x +-0.24, y +-0.23 m. Re-measure if the NUC/lidar sticks out.
+
+velocity_smoother:
+  ros__parameters:
+    smoothing_frequency: 20.0
+    scale_velocities: false
+    feedback: "OPEN_LOOP"
+    max_velocity: [0.15, 0.0, 0.5]      # m/s, -, rad/s
+    min_velocity: [-0.10, 0.0, -0.5]
+    max_accel: [0.3, 0.0, 1.0]
+    max_decel: [-0.5, 0.0, -1.5]
+    odom_topic: "odom"                  # unused with OPEN_LOOP
+    odom_duration: 0.1
+    deadband_velocity: [0.0, 0.0, 0.0]
+    velocity_timeout: 1.0               # no command for 1 s -> output zero
+    enable_stamped_cmd_vel: false
+
+collision_monitor:
+  ros__parameters:
+    base_frame_id: "base_footprint"
+    odom_frame_id: "odom"
+    cmd_vel_in_topic: "cmd_vel_smoothed"
+    cmd_vel_out_topic: "cmd_vel_safe"   # -> estop_gate -> cmd_vel
+    state_topic: "collision_monitor_state"
+    transform_tolerance: 0.3
+    source_timeout: 1.0                 # lidar silent for 1 s -> treated as unsafe
+    base_shift_correction: true
+    stop_pub_timeout: 2.0
+    enable_stamped_cmd_vel: false
+    use_realtime_priority: false
+    polygons: ["SafetyStop"]
+
+    # The zone depends on how the robot is moving, so a robot stopped next to a
+    # wall can still drive AWAY from it (a single box around the robot would
+    # freeze it forever). Only points ahead of the motion matter.
+    SafetyStop:
+      type: "velocity_polygon"
+      action_type: "stop"
+      min_points: 3                     # >= 3 lidar points inside -> stop (ignores single noisy beams)
+      visualize: true
+      polygon_pub_topic: "safety_stop_zone"
+      enabled: true
+      holonomic: false
+      velocity_polygons: ["forward", "backward", "turning"]
+      forward:                          # ~21 cm clear space in front of the bumper
+        points: "[[0.45, 0.30], [0.45, -0.30], [-0.10, -0.30], [-0.10, 0.30]]"
+        linear_min: 0.005
+        linear_max: 5.0
+        theta_min: -5.0
+        theta_max: 5.0
+      backward:                         # ~21 cm behind
+        points: "[[0.10, 0.30], [0.10, -0.30], [-0.45, -0.30], [-0.45, 0.30]]"
+        linear_min: -5.0
+        linear_max: -0.005
+        theta_min: -5.0
+        theta_max: 5.0
+      # Turning in place (or standing still): the robot's corners sweep a circle of
+      # radius 0.33 m. Octagon whose sides are 0.35 m from the centre covers it
+      # without blocking things that sit "in the corners" of a square.
+      turning:
+        points: "[[0.351, 0.145], [0.145, 0.351], [-0.145, 0.351], [-0.351, 0.145], [-0.351, -0.145], [-0.145, -0.351], [0.145, -0.351], [0.351, -0.145]]"
+        linear_min: -0.005
+        linear_max: 0.005
+        theta_min: -5.0
+        theta_max: 5.0
+
+    observation_sources: ["scan"]
+    scan:
+      type: "scan"
+      topic: "/scan_filtered"           # robot self-hits already removed
+      enabled: true

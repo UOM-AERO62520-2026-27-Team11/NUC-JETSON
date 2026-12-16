@@ -1,0 +1,6 @@
+run,test,stamp,result,duration_s,path_length_m,start_x,start_y,goal_x,goal_y,goal_yaw_deg,straight_line_m,est_x,est_y,est_yaw_deg,est_err_xy_cm,est_err_yaw_deg,true_x,true_y,true_yaw_deg,true_err_xy_cm,true_err_yaw_deg,odom_drift_cm,odom_drift_deg,safety_stops,measured_err_xy_cm,measured_err_yaw_deg,notes
+1,test1_goto,2026-12-03T10:26:44,SUCCEEDED,8.8,0.95,-0.0,0.0,1.0,0.0,0.0,1.0,0.952,0.0,-0.0,4.8,0.0,0.952,0.0,0.0,4.8,0.0,0.0,0.0,0,,,
+2,test1_goto,2026-12-03T10:26:58,SUCCEEDED,10.9,0.76,0.959,0.0,1.0,-0.8,-90.0,0.8,1.004,-0.755,-95.2,4.6,5.3,1.003,-0.752,-95.9,4.8,5.9,0.3,0.6,0,,,
+3,test1_goto,2026-12-03T10:27:20,SUCCEEDED,17.6,1.76,1.004,-0.759,-0.8,-0.8,180.0,1.8,-0.756,-0.8,-179.7,4.4,0.3,-0.755,-0.766,179.1,5.6,0.9,3.3,1.2,0,,,
+4,test1_goto,2026-12-03T10:27:39,SUCCEEDED,16.4,1.56,-0.76,-0.8,-0.8,0.8,90.0,1.6,-0.8,0.756,90.3,4.4,0.3,-0.757,0.787,88.5,4.5,1.5,5.2,1.7,0,,,
+5,test1_goto,2026-12-03T10:28:01,SUCCEEDED,17.2,1.07,-0.8,0.76,0.0,0.0,0.0,1.1,-0.029,0.034,-3.4,4.5,3.4,-0.02,0.037,-5.7,4.2,5.7,1.0,2.3,0,,,

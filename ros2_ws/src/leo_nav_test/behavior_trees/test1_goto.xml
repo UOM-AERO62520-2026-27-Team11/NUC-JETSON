@@ -1,0 +1,20 @@
+<!--
+  Test 1: go to a pose on wheel odometry. No map, no avoidance, no recovery.
+
+  Every 1 s: plan a path from the robot to the goal (on an EMPTY costmap, so it
+  is a straight line), and keep following it. If anything fails (e.g. the safety
+  stop holds the robot until the progress checker times out) the goal is
+  ABORTED. The robot never tries to go around anything.
+-->
+<root BTCPP_format="4" main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <PipelineSequence name="GoToPose">
+      <RateController hz="1.0">
+        <ComputePathToPose goal="{goal}" path="{path}" planner_id="GridBased"
+                           error_code_id="{compute_path_error_code}"/>
+      </RateController>
+      <FollowPath path="{path}" controller_id="FollowPath"
+                  error_code_id="{follow_path_error_code}"/>
+    </PipelineSequence>
+  </BehaviorTree>
+</root>
